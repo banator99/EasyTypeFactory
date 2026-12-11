@@ -164,8 +164,6 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
-            8.0.x
-            9.0.x
             10.0.x
             11.0.x
 
@@ -191,26 +189,6 @@ jobs:
       # --------------------------------------
       # Run tests
       # --------------------------------------
-
-      - name: Run .NET 8 tests
-        if: ${{ !inputs.skip_tests }}
-        timeout-minutes: 10
-        run: >
-          dotnet test
-          --no-build
-          --configuration Release
-          --framework net8.0
-          --verbosity normal
-
-      - name: Run .NET 9 tests
-        if: ${{ !inputs.skip_tests }}
-        timeout-minutes: 10
-        run: >
-          dotnet test
-          --no-build
-          --configuration Release
-          --framework net9.0
-          --verbosity normal
 
       - name: Run .NET 10 tests
         if: ${{ !inputs.skip_tests }}
