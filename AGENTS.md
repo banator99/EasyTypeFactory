@@ -2,7 +2,7 @@
 
 ## Repository Overview
 
-`EasyTypeFactory` is a high-throughput, fluent dynamic type generation library for .NET (.NET 8.0, 9.0, 10.0, 11.0, and .NET Standard 2.1). It synthesizes runtime types using direct CIL emission (`System.Reflection.Emit`) to produce optimized dynamic objects, DTOs, and interface implementations with minimal runtime overhead.
+`EasyTypeFactory` is a high-throughput, fluent dynamic type generation library for .NET (.NET 10.0, 11.0, and .NET Standard 2.1). It synthesizes runtime types using direct CIL emission (`System.Reflection.Emit`) to produce optimized dynamic objects, DTOs, and interface implementations with minimal runtime overhead.
 
 The repository consists of four primary projects:
 - **`EasyTypeFactory`**: The core library containing fluent builder abstractions, immutable configuration models, and MSIL emitters.
@@ -47,10 +47,10 @@ EasyTypeFactory/
    - Dynamic member lookups (`GetByName`, `SetByName`, `this[string]`) do not use runtime reflection.
    - Emitters generate IL switch jump tables matching property/field names (with support for case-sensitive and case-insensitive string comparisons) directly against backing fields.
 3. **Target Framework Compatibility & Support Policy**:
-   - **Supported .NET Versions**: Officially supports active .NET versions supported by Microsoft (currently .NET 8, 9, 10, and 11).
-   - **Lifecycle & EOL Policy**: When Microsoft drops official support for a specific .NET version, support will continue for at least two additional months before being dropped.
+   - **Supported .NET Versions**: Officially supports active .NET versions supported by Microsoft (currently .NET 10 and 11).
+   - **Lifecycle & EOL Policy**: Support ends when Microsoft drops official support for that .NET version; there is no additional grace period.
    - **.NET Standard 2.1 Contract**: The core `EasyTypeFactory` library targets `netstandard2.1` as an API contract (`netstandard2.0` is not supported due to required reflection and runtime APIs). Although `netstandard2.1` is included as an API contract, runtimes outside Microsoft's official .NET support lifecycle (e.g., .NET Core 3.0) can consume the library but are not officially supported.
-   - **Hyperbee Extension**: `EasyTypeFactory.HyperbeeExpressionCompiler` targets `net8.0`, `net9.0`, `net10.0`, and `net11.0` (it does not target `netstandard2.1` because `Hyperbee.Expressions.Compiler` only targets .NET 8, 9, 10, and 11).
+   - **Hyperbee Extension**: `EasyTypeFactory.HyperbeeExpressionCompiler` targets `netstandard2.1`, `net10.0`, and `net11.0`; its `Hyperbee.Expressions.Compiler` dependency provides matching `netstandard2.1` assets.
    - Ensure new language constructs remain compatible with configured target frameworks and SDKs.
 
 ---

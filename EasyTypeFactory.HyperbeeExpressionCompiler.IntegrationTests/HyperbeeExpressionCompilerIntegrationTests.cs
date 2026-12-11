@@ -26,6 +26,17 @@ public class Person
 public class HyperbeeExpressionCompilerIntegrationTests
 {
     [Fact]
+    public void HyperbeeExtension_UsesNetStandard21Assembly()
+    {
+        var targetFramework = typeof(EasyTypeFactory.HyperbeeExpressionCompiler.HyperbeeExpressionCompilerExtensions)
+            .Assembly
+            .GetCustomAttribute<System.Runtime.Versioning.TargetFrameworkAttribute>()
+            ?.FrameworkName;
+
+        Assert.Equal(".NETStandard,Version=v2.1", targetFramework);
+    }
+
+    [Fact]
     public void InstanceMethod_Parameterless_ReturnsExpectedValue()
     {
         Expression<Func<string>> expr = () => "Hello from Hyperbee";
